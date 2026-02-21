@@ -16,25 +16,23 @@ const Home = () => {
         
     }, []);
 
-    const handleEdit = (id) => {
+    const handleEdit = async (id) => {
         console.log('Edit todo with id:', id);
-        axios.put(`${API_URL}/update/` + id)
-        .then(result => {
-            location.reload()
-            
-        }).catch(error => {
+        try {
+            await axios.put(`${API_URL}/update/` + id)
+            setTodos(todos.map(todo => todo._id === id ? { ...todo, done: true } : todo))
+        } catch (error) {
             console.error('Error updating todo:', error);
-        });
+        }
     }
 
-    const handleDelete = (id) => {
-        axios.delete(`${API_URL}/delete/` + id)
-        .then(result => {
-            location.reload()
-            
-        }).catch(error => {
+    const handleDelete = async (id) => {
+        try {
+            await axios.delete(`${API_URL}/delete/` + id)
+            setTodos(todos.filter(todo => todo._id !== id))
+        } catch (error) {
             console.error('Error updating todo:', error);
-        });
+        }
     }
   return (
     <section className='home'>
