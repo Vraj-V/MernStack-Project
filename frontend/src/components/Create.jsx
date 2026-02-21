@@ -11,19 +11,17 @@ const Create = ({ todos ,setTodos }) => {
     console.log(e.target.value)
   }
 
-  const handleSubmit = (e) => { 
+  const handleSubmit = async (e) => { 
     e.preventDefault()
 
-    axios.post(`${API_URL}/add`, { task: input })
-    .then(response => {
-        location.reload()
+    try {
+      const response = await axios.post(`${API_URL}/add`, { task: input })
       console.log('Todo added:', response.data)
-    })
-    .catch(error => {
+      setTodos([...todos, response.data])
+      setInput('')
+    } catch (error) {
       console.error('Error adding todo:', error)
-    })
-    setTodos([...todos, input])
-    setInput('')
+    }
   }
 
   return (
